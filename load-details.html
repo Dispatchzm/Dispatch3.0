@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Trip Details | Dispatch</title><style>
+:root{--bg:#0a1320;--gold:#f0b64b;--text:#f2f5f9;--mut:#9fb0c3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:radial-gradient(900px 480px at 85% -10%,#1d3558 0%,transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;position:sticky;top:0;z-index:5;background:rgba(10,19,32,.8);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{font-weight:900;letter-spacing:4px;font-size:17px}.brand i{color:var(--gold);font-style:normal}
+.back{color:var(--text);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:9px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px}.back:hover{background:var(--gold);color:#172638;border-color:var(--gold)}
+.wrap{max-width:980px;margin:0 auto;padding:34px 5% 10px}
+.pill{display:inline-block;color:var(--gold);background:rgba(240,182,75,.1);border:1px solid rgba(240,182,75,.3);padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-right:8px}
+.st{display:inline-block;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(61,220,132,.15);color:#4be38f}
+h1{font-size:clamp(28px,6vw,52px);line-height:1.05;letter-spacing:-1.5px;margin:18px 0 8px}h1 em{font-style:normal;color:var(--gold);margin:0 6px}
+.lead{color:var(--mut);margin:0 0 26px;font-size:15px;line-height:1.6}
+.sec{margin-top:26px}.sec>h2{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.card{background:rgba(14,26,44,.82);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:18px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.spec{background:rgba(14,26,44,.82);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}.spec small{display:block;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin-bottom:6px}.spec b{font-size:15px;line-height:1.4}
+.spec.wide{grid-column:1/-1}
+.map{display:block;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);text-decoration:none;color:inherit;position:relative}.map:hover{border-color:var(--gold)}.map svg{display:block;width:100%;height:auto}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-block;text-decoration:none;padding:12px 16px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase}
+.gold{background:var(--gold);color:#172638}.wa{background:#25d366;color:#08331b}.gm{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.tw{overflow-x:auto;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(14,26,44,.6)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+th{text-align:left;padding:12px 14px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:rgba(255,255,255,.05)}
+td{padding:12px 14px;border-top:1px solid rgba(255,255,255,.07);color:#dbe4ee;vertical-align:top}td small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+tr.tot td{font-weight:800;color:#fff;background:rgba(240,182,75,.08)}tr.maybe td{color:#8fa0b4}
+.num{text-align:right;white-space:nowrap}
+.fuel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fuel h3{margin:0 0 2px;font-size:16px}.fuel .sub{color:var(--mut);font-size:12px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13px;color:#cdd8e4}.row b{color:#fff;text-align:right}.row.big b{color:var(--gold)}
+.legh{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.note{color:var(--mut);font-size:12px;line-height:1.7;margin-top:10px}
+footer{margin-top:40px;padding:24px 5%;text-align:center;color:#6f8097;font-size:12px;border-top:1px solid rgba(255,255,255,.07)}
+.frm{display:grid;gap:12px}.frm label{display:block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut)}.frm input{display:block;width:100%;margin-top:6px;background:#0e1b2e;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:13px 14px;font:inherit;font-size:15px}.frm input:focus{outline:2px solid var(--gold)}.err{color:#ff8a8a;font-size:13px;min-height:18px;margin:10px 0 0}
+</style></head><body>
+<div class="bar"><div class="brand">DISPATCH<i>.</i></div><a class="back" id="back" href="loads-local.html">&larr; Back to loads</a></div>
+<div class="wrap" id="app"></div>
+<footer>© 2026 DISPATCH. Beyond Borders. Estimates only: confirm tolls and distances before travelling.</footer>
+<script>var LOCAL="loads-local.html",OUTSIDE="loads-outside.html",TOLL={"Katuba": {"n": "Katuba", "road": "Lusaka–Chisamba (Lusaka–Ndola corridor)", "d": 200, "e": 300}, "Manyumbi": {"n": "Manyumbi", "road": "Kabwe–Kapiri Mposhi", "d": 200, "e": 300}, "Kafulafuta": {"n": "Kafulafuta", "road": "Kapiri Mposhi–Ndola", "d": 200, "e": 300}, "GeorgeKunda": {"n": "George Kunda SC", "road": "Kapiri Mposhi–Mkushi Road", "d": 200, "e": 300}, "Chilonga": {"n": "Chilonga", "road": "Mpika–Serenje Road", "d": 200, "e": 300}, "MCS": {"n": "Michael Chilufya Sata", "road": "Ndola–Kitwe Road", "d": 400, "e": 600}, "Chakulya": {"n": "Wilson M. Chakulya", "road": "Kitwe–Chingola Road", "d": 200, "e": 300}, "Konkola": {"n": "Konkola (private)", "road": "Chingola–Kasumbalesa Road", "d": null, "e": null}, "Shimabala": {"n": "Shimabala", "road": "Lusaka–Kafue Road", "d": 200, "e": 300}, "Mazoka": {"n": "Anderson Kambela Mazoka", "road": "Landless Corner–Kabwe bypass", "d": 490, "e": 820, "w": "Check that charging has started"}, "Kakonde": {"n": "Kakonde", "road": "Mbala–Nakonde Road", "d": 200, "e": 300, "w": "May apply near Nakonde"}, "Mpongwe": {"n": "Mpongwe", "road": "Mpongwe–Luansobe Road", "d": 200, "e": 300, "w": "Not matched to this route"}, "Chembe": {"n": "Chembe", "road": "Chembe area", "d": 200, "e": 300, "w": "Not matched to this route"}, "Ntoposhi": {"n": "Ntoposhi", "road": "Mansa–Luwingu Road", "d": 200, "e": 300, "w": "Not matched to this route"}, "Mibenge": {"n": "Mibenge", "road": "Mansa–Samfya Road", "d": 200, "e": 300, "w": "Not matched to this route"}},TOWNS={"Lusaka": [28.32, -15.39], "Kabwe": [28.45, -14.45], "Kapiri Mposhi": [28.68, -13.97], "Mkushi": [29.39, -13.62], "Serenje": [30.23, -13.23], "Mpika": [31.43, -11.83], "Chinsali": [32.07, -10.55], "Isoka": [32.63, -10.17], "Nakonde": [32.76, -9.33], "Kasama": [31.18, -10.21], "Mungwi": [31.45, -10.4], "Ndola": [28.64, -12.97], "Kitwe": [28.21, -12.82], "Chingola": [27.88, -12.53], "Kasumbalesa": [27.8, -12.28], "Mansa": [28.89, -11.2], "Chiengi": [29.15, -8.65], "Chirundu": [28.85, -16.03], "Harare": [31.05, -17.83], "Chililabombwe": [27.83, -12.37]},LOADS={"14": {"reg": "outside", "fr": "Lusaka", "to": "Chililabombwe", "goods": "Feed", "trucks": "Truck needed", "typ": "Not stated", "pay": "K24,000", "terms": "Less K1,000 agent fee · Loading now", "notes": "", "mx": 24000, "mn": 24000, "legs": [["Chililabombwe", "Chililabombwe, Zambia", 530]], "route": ["Lusaka", "Kabwe", "Kapiri Mposhi", "Ndola", "Kitwe", "Chingola", "Chililabombwe"], "tolls": ["Katuba", "Manyumbi", "Kafulafuta", "MCS", "Chakulya", "Konkola"], "maybe": ["Mazoka"], "orig": "Lusaka, Zambia"}, "15": {"reg": "local", "fr": "Mkushi", "to": "Lusaka", "goods": "Wheat", "trucks": "30 tonne", "typ": "30T truck", "pay": "K12,000", "terms": "Less K1,000 agent fee · Loading now", "notes": "", "mx": 12000, "mn": 12000, "legs": [["Lusaka", "Lusaka, Zambia", 330]], "route": ["Mkushi", "Kapiri Mposhi", "Kabwe", "Lusaka"], "tolls": ["Manyumbi", "Katuba"], "maybe": ["GeorgeKunda", "Mazoka"], "orig": "Mkushi, Zambia"}};
+
+var DIESEL=34.45,RET=0.65;
+var VT=[{k:'d',name:'30 tonne truck',sub:'Rigid, 2–4 axles (Class D)',lo:40,hi:48},{k:'e',name:'Super Link / Semi / Triaxle',sub:'Articulated, 4+ axles (Class E)',lo:48,hi:58}];
+var WA='260958167213',MAIL='dispatchzm26@gmail.com';
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function K(n){return 'K'+fmt(n)}
+function rng(a,b,f){return a===b?f(a):f(a)+' – '+f(b)}
+function project(t){return [(TOWNS[t][0]-21.5)*42,(-7.8-TOWNS[t][1])*42]}
+function mapsUrl(o,d){return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&travelmode=driving'}
+function svg(L){
+  var pts=L.route.map(project),path=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' ');
+  var g='';for(var x=0;x<=520;x+=42)g+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="450" />';for(var y=0;y<=450;y+=42)g+='<line x1="0" y1="'+y+'" x2="520" y2="'+y+'" />';
+  var dots='',lab='';
+  Object.keys(TOWNS).forEach(function(t){var p=project(t);if(L.route.indexOf(t)<0)dots+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.5" fill="#3b516d"/><text x="'+(p[0]+5)+'" y="'+(p[1]+3)+'" class="tl faint">'+t+'</text>'});
+  L.route.forEach(function(t,i){var p=pts[i],end=(i===0||i===L.route.length-1),right=p[0]>400;
+    lab+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(end?7:4)+'" fill="'+(i===0?'#4be38f':(i===L.route.length-1?'#ff6b6b':'#f0b64b'))+'" stroke="#0a1320" stroke-width="2"/><text x="'+(right?p[0]-10:p[0]+10)+'" y="'+(p[1]+4)+'" text-anchor="'+(right?'end':'start')+'" class="tl'+(end?' strong':'')+'">'+t+'</text>'});
+  return '<svg viewBox="0 150 520 210" xmlns="http://www.w3.org/2000/svg"><style>.tl{font:600 11px Inter,Arial,sans-serif;fill:#cfd9e6;paint-order:stroke;stroke:#0a1320;stroke-width:3px}.tl.strong{font-size:13px;fill:#fff;font-weight:800}.tl.faint{fill:#5d738f;font-size:9px;stroke-width:2px}.gr line{stroke:rgba(255,255,255,.05)}@keyframes d{to{stroke-dashoffset:-40}}.route{animation:d 2.2s linear infinite}</style><rect width="520" height="450" fill="#0e1b2e"/><g class="gr">'+g+'</g>'+dots+'<path d="'+path+'" fill="none" stroke="rgba(240,182,75,.25)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="route" d="'+path+'" fill="none" stroke="#f0b64b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 10"/>'+lab+'<g transform="translate(486,178)"><circle r="14" fill="rgba(255,255,255,.06)"/><path d="M0 -9 L5 6 L0 3 L-5 6Z" fill="#f0b64b"/><text y="24" text-anchor="middle" class="tl">N</text></g><g transform="translate(14,334)"><rect width="188" height="22" rx="11" fill="#f0b64b"/><text x="94" y="15" text-anchor="middle" style="font:800 10px Inter,Arial;fill:#172638;letter-spacing:1px">TAP TO OPEN GOOGLE MAPS</text></g></svg>';
+}
+var FLD=[["name","Full name","Your full name"],["co","Company name","Company name, or write Independent driver"],["nrc","NRC number","NRC number"],["pp","Passport number","Passport number"],["truck","Truck number plate","Truck plate"],["trl","Trailer number plate","Trailer plate, or write none"],["lic","License number","Driving license number"]];
+function wire(h,L){var a=document.getElementById('send'),er=document.getElementById('err');function v(i){return document.getElementById('f_'+i).value.trim()}
+function build(){var m='LOAD CONFIRMATION #'+h+'\n'+L.fr+' to '+L.to+' | '+L.goods+' | '+L.pay+'\n\n'+FLD.map(function(f){return f[1]+': '+v(f[0])}).join('\n');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+FLD.forEach(function(f){document.getElementById('f_'+f[0]).addEventListener('input',build)});build();
+a.addEventListener('click',function(e){var m=FLD.filter(function(f){return !v(f[0])}).map(function(f){return f[1].toLowerCase()});if(m.length){e.preventDefault();er.textContent='Required: '+m.join(', ')+'.'}else er.textContent=''})}
+function conf(h,L,app){document.title='Confirm load | Dispatch';app.innerHTML='<span class="pill">Confirm load #'+h+'</span><h1>'+L.fr+'<em>&rarr;</em>'+L.to+'</h1><p class="lead">'+L.goods+' · '+L.trucks+' · '+L.pay+'</p><div class="sec"><h2>Your details</h2><div class="card"><p class="note" style="margin:0 0 14px">All fields are required. Fill in everything, then tap Confirm and your details are sent to Dispatch on WhatsApp.</p><div class="frm">'+FLD.map(function(f){return '<label>'+f[1]+'<input id="f_'+f[0]+'" autocomplete="off" placeholder="'+f[2]+'"></label>'}).join('')+'</div><p class="err" id="err"></p><div class="mbtns"><a class="btn wa" id="send" href="#" target="_blank" rel="noopener">Confirm</a></div></div></div>';window.scrollTo(0,0);wire(h,L)}
+function render(){
+  var h0=location.hash.replace('#',''),cm=h0.charAt(0)==='c'&&LOADS[h0.slice(1)]?1:0,h=cm?h0.slice(1):h0,L=LOADS[h],app=document.getElementById('app');
+  if(!L){app.innerHTML='<div class="card"><h1 style="font-size:26px">Pick a load first</h1><p class="lead">Open a load from the Local or Outside loads page and tap its file icon.</p><a class="btn gold" href="'+LOCAL+'">Local loads</a> <a class="btn gm" href="'+OUTSIDE+'">Outside loads</a></div>';return}
+  document.title=L.fr+' to '+L.to+' | Dispatch';
+  document.getElementById('back').href=(L.reg==='local'?LOCAL:OUTSIDE);if(cm){conf(h,L,app);return}
+  var o='';
+  o+='<span class="pill">Load #'+h+'</span><span class="st">Open</span><h1>'+L.fr+'<em>&rarr;</em>'+L.to+'</h1><p class="lead">'+L.goods+' · '+L.trucks+' · Posted 31 Oct 2026</p>';
+  // specs
+  var specs=[['Goods',L.goods],['Trucks needed',L.trucks],['Truck type',L.typ],['Rate',L.pay],['Payment terms',L.terms],['Loading',L.fr],['Offloading',L.to]];
+  o+='<div class="sec"><h2>Trip specifications</h2><div class="specs">'+specs.map(function(s){return '<div class="spec"><small>'+s[0]+'</small><b>'+s[1]+'</b></div>'}).join('')+(L.notes?'<div class="spec wide"><small>Notes</small><b>'+L.notes+'</b></div>':'')+'</div></div>';
+  // map
+  var first=L.legs[0],last=L.legs[L.legs.length-1];
+  o+='<div class="sec"><h2>Route map</h2><a class="map" href="'+mapsUrl(L.orig,last[1])+'" target="_blank" rel="noopener" aria-label="Open route in Google Maps">'+svg(L)+'</a><div class="mbtns">'+L.legs.map(function(g){return '<a class="btn gold" href="'+mapsUrl(L.orig,g[1])+'" target="_blank" rel="noopener">Google Maps: to '+g[0]+' (≈ '+g[2]+' km)</a>'}).join('')+'</div><p class="note">Schematic preview, not to scale. Tap the map for live directions. Distances are approximate road distances.</p></div>';
+  // tolls
+  var tl=L.tolls.map(function(k){return TOLL[k]}),sd=0,se=0,unk=false;
+  tl.forEach(function(t){if(t.d==null){unk=true}else{sd+=t.d;se+=t.e}});
+  o+='<div class="sec"><h2>Toll gates on this route</h2>';
+  if(!tl.length){o+='<div class="card"><b>No toll gates could be confirmed for this route</b><p class="note">The published plaza list does not clearly place any gate on this road. Check the plazas below and the NRFA before travelling.</p></div>'}
+  else{o+='<div class="tw"><table><thead><tr><th>Toll gate</th><th class="num">30 tonne truck<br>(Class D)</th><th class="num">Super Link / Semi<br>(Class E)</th></tr></thead><tbody>'
+   +tl.map(function(t){return '<tr><td>'+t.n+'<small>'+t.road+'</small></td><td class="num">'+(t.d==null?'Not in guide':K(t.d))+'</td><td class="num">'+(t.e==null?'Not in guide':K(t.e))+'</td></tr>'}).join('')
+   +'<tr class="tot"><td>One way ('+tl.length+' gates'+(unk?', excl. Konkola':'')+')</td><td class="num">'+K(sd)+'</td><td class="num">'+K(se)+'</td></tr>'
+   +'<tr class="tot"><td>Return trip (×2)</td><td class="num">'+K(sd*2)+'</td><td class="num">'+K(se*2)+'</td></tr></tbody></table></div>'}
+  if(L.maybe.length){o+='<div class="tw" style="margin-top:10px"><table><thead><tr><th>Possible gates (not in total)</th><th class="num">Class D</th><th class="num">Class E</th></tr></thead><tbody>'+L.maybe.map(function(k){var t=TOLL[k];return '<tr class="maybe"><td>'+t.n+'<small>'+t.road+' · '+(t.w||'Check before travel')+'</small></td><td class="num">'+K(t.d)+'</td><td class="num">'+K(t.e)+'</td></tr>'}).join('')+'</tbody></table></div>'}
+  o+='<p class="note">Rates are per passage, from the NRFA tariff effective 1 Jan 2026 and the published special rates (Nov 2026 guide). Class D = rigid vehicle 2–4 axles. Class E = articulated vehicle with 4 or more axles. If your 30 tonne truck is a horse and trailer, use the Class E column. '+(unk?'Konkola’s heavy-vehicle tariff is not in the guide, so it is left out of the total. ':'')+(L.to.indexOf('Border')>-1||L.to==='Harare'?'Border post (ZRA) and foreign road charges are separate and not included.':'')+'</p></div>';
+  // fuel
+  o+='<div class="sec"><h2>Fuel estimate</h2><p class="note" style="margin:0 0 12px">Diesel: <b style="color:#fff">K34.45 per litre</b> (ERB price effective 31 Oct 2026). Loaded: 30T truck 40–48 L/100 km, Super Link / Semi 48–58 L/100 km. Empty return about 65% of loaded.</p>';
+  L.legs.forEach(function(g){
+    if(L.legs.length>1)o+='<p class="legh">To '+g[0]+' · ≈ '+g[2]+' km</p>';
+    o+='<div class="fuel">'+VT.map(function(v){
+      var l1=g[2]*v.lo/100,l2=g[2]*v.hi/100,r1=l1*RET,r2=l2*RET,t=L.tolls.map(function(k){return TOLL[k][v.k]||0}).reduce(function(a,b){return a+b},0);
+      return '<div class="card"><h3>'+v.name+'</h3><div class="sub">'+v.sub+'</div>'
+       +'<div class="row"><span>Distance (one way)</span><b>≈ '+g[2]+' km</b></div>'
+       +'<div class="row"><span>Fuel, loaded one way</span><b>'+rng(l1,l2,fmt)+' L</b></div>'
+       +'<div class="row"><span>Cost, one way</span><b>'+rng(l1*DIESEL,l2*DIESEL,K)+'</b></div>'
+       +'<div class="row"><span>Round trip (empty back)</span><b>'+rng((l1+r1)*DIESEL,(l2+r2)*DIESEL,K)+'</b></div>'
+       +'<div class="row big"><span>Fuel + tolls, one way</span><b>'+rng(l1*DIESEL+t,l2*DIESEL+t,K)+'</b></div></div>'}).join('')+'</div>'});
+  o+='<p class="note">These are planning estimates only. Real fuel use depends on the truck, load, road, weather and driver.</p></div>';
+  // contact
+  o+='<div class="sec"><div class="mbtns"><a class="btn gold" href="#c'+h+'">Confirm this load</a></div></div>';
+  app.innerHTML=o;window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);render();
+</script></body></html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Support | Dispatch</title>
+<style>
+:root{--bg:#0a1320;--gold:#f0b64b;--text:#f2f5f9;--mut:#9fb0c3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -10%,#1d3558 0%,transparent 60%),var(--bg);color:var(--text);min-height:100vh}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;position:sticky;top:0;z-index:5;background:rgba(10,19,32,.8);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{font-weight:900;letter-spacing:4px;font-size:17px}.brand i{color:var(--gold);font-style:normal}
+.back{color:var(--text);text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:9px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px}.back:hover{background:var(--gold);color:#172638;border-color:var(--gold)}
+.wrap{max-width:900px;margin:0 auto;padding:44px 5% 10px}
+.pill{display:inline-block;color:var(--gold);background:rgba(240,182,75,.1);border:1px solid rgba(240,182,75,.3);padding:7px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.05;letter-spacing:-1.5px;margin:18px 0 12px}h1 span{background:linear-gradient(90deg,#f0b64b,#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);line-height:1.7;margin:0 0 26px;max-width:600px}
+.sec{margin-top:38px}.sec>h2{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.c{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:rgba(14,26,44,.82);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:.2s}.c:hover{border-color:var(--gold);transform:translateY(-3px)}
+.c i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(240,182,75,.12);color:var(--gold);flex:none}.c svg{width:20px;height:20px}.c b{display:block;font-size:14px}.c span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+form{background:rgba(14,26,44,.85);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;box-shadow:0 30px 60px -25px #000}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);margin:14px 0 7px}label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px;outline:none}
+textarea{min-height:130px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,182,75,.2)}select option{color:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cnt{text-align:right;font-size:11px;color:var(--mut);margin-top:5px}
+.send{width:100%;margin-top:18px;padding:16px;border:0;border-radius:12px;background:#25d366;color:#08331b;font-weight:900;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.send:hover{filter:brightness(1.08)}
+.alt{text-align:center;margin-top:12px;font-size:13px;color:var(--mut)}.alt a{color:var(--gold);font-weight:700;cursor:pointer;text-decoration:underline}
+.msg{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(240,182,75,.12);border:1px solid rgba(240,182,75,.3);color:#ffe2a8;font-size:13px;line-height:1.6}.msg.show{display:block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;counter-reset:s}
+.step{padding:16px;border-radius:16px;background:rgba(14,26,44,.82);border:1px solid rgba(255,255,255,.1);counter-increment:s}.step:before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#172638;font-weight:900;font-size:13px;margin-bottom:10px}.step b{display:block;margin-bottom:5px}.step span{color:var(--mut);font-size:13px;line-height:1.6}
+details{background:rgba(14,26,44,.82);border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:8px;overflow:hidden}summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--gold);font-size:20px;line-height:1}details[open] summary:after{content:"–"}
+details p{margin:0;padding:0 18px 16px;color:#c9d4e0;font-size:14px;line-height:1.7}
+.tips{background:rgba(255,107,107,.07);border:1px solid rgba(255,107,107,.25);border-radius:18px;padding:18px 20px}.tips ul{margin:0;padding-left:18px;color:#e4c9c9;font-size:14px;line-height:1.9}
+.note{color:var(--mut);font-size:12px;line-height:1.7;margin-top:12px}
+footer{margin-top:50px;padding:26px 5%;text-align:center;color:#6f8097;font-size:12px;border-top:1px solid rgba(255,255,255,.07)}
+</style></head><body>
+<div class="bar"><div class="brand">DISPATCH<i>.</i></div><a class="back" href="index.html">&larr; Home</a></div>
+<div class="wrap">
+<span class="pill">Beyond Borders</span><h1>Dispatch <span>Support</span></h1><p class="lead">Have a problem, a question or an idea to make Dispatch better? Tell us below or message us directly.</p>
+<div class="contacts">
+<a class="c" href="https://wa.me/260958167213" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.6A8.5 8.5 0 1 1 8 19.5L3 21z"/></svg></i><div><b>WhatsApp</b><span>0958 167 213</span></div></a>
+<a class="c" href="https://mail.google.com/mail/?view=cm&fs=1&to=dispatchzm26@gmail.com&su=Dispatch%20Support" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>Gmail</b><span>dispatchzm26@gmail.com</span></div></a>
+<a class="c" href="https://www.instagram.com/disptach_zm" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></i><div><b>Instagram</b><span>Follow and message us</span></div></a>
+<a class="c" href="https://www.tiktok.com/@dispatch_africa" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.4 1.9 4 4 4.2v3a7 7 0 0 1-4-1.3V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.1a3 3 0 1 0 2 2.8V3h3z"/></svg></i><div><b>TikTok</b><span>@dispatch_africa</span></div></a>
+</div>
+<div class="sec"><h2>Suggestion box</h2>
+<form id="f"><label for="t">This is a</label><select id="t"><option>Problem</option><option>Suggestion</option><option>Question</option><option>Report a scam</option></select>
+<div class="two"><div><label for="n">Name (optional)</label><input id="n" type="text" maxlength="60" placeholder="Your name"></div><div><label for="p">Phone (optional)</label><input id="p" type="tel" maxlength="25" placeholder="0958 000 000"></div></div>
+<label for="m">Your message</label><textarea id="m" maxlength="800" placeholder="Type your problem or suggestion here..."></textarea><div class="cnt"><span id="c">0</span>/800</div>
+<button class="send" type="submit">Send to WhatsApp</button>
+<div class="alt">or <a id="mail">send it by email instead</a></div>
+<div class="msg" id="r"></div></form>
+<p class="note">WhatsApp opens with your message ready. Tap Send in WhatsApp to deliver it to us. Your message is only sent when you tap Send.</p></div>
+<div class="sec"><h2>How Dispatch works</h2><div class="steps">
+<div class="step"><b>Browse</b><span>Look through the loads and trucks on the site.</span></div>
+<div class="step"><b>Ask</b><span>Tap WhatsApp or Gmail on a load or truck to ask if it is still available.</span></div>
+<div class="step"><b>Confirm</b><span>We help connect you and confirm the trip details together.</span></div>
+<div class="step"><b>Move</b><span>The truck loads, the goods move, and we stay in touch to delivery.</span></div></div></div>
+<div class="sec"><h2>Common questions</h2>
+<details><summary>How do I post a load or a truck?</summary><p>Send us a message on WhatsApp or Gmail with the details: what is being moved, where from and to, how many trucks, and the rate. For a truck, send a photo, the type, the route and the rate you want.</p></details>
+<details><summary>How do I know if a load or truck is still available?</summary><p>Check the status on the listing. Available means it is open, Pending means someone is already talking to us about it, and Busy or Sold means it is gone. You can also tap WhatsApp or Gmail on the listing to ask us.</p></details>
+<details><summary>Are the toll and fuel figures exact?</summary><p>No. They are planning estimates. Toll rates come from published NRFA tariffs and fuel uses the current diesel price, but real costs depend on the truck, the load and the road. Always confirm before you travel.</p></details>
+<details><summary>What do the payment terms on a load mean?</summary><p>Each load shows its own terms, such as the payment split and the commission per truck. If anything is unclear, message us before you accept the load and we will explain it.</p></details>
+<details><summary>I want to buy a truck. What do I do?</summary><p>Open Trucks for Sale, pick a truck and tap WhatsApp or Gmail to ask if it is still available. The status shows Available, Pending or Sold.</p></details>
+<details><summary>Something is wrong on the website.</summary><p>Use the suggestion box above and choose Problem. Tell us which page it was and what happened.</p></details></div>
+<div class="sec"><h2>Stay safe</h2><div class="tips"><ul>
+<li>Confirm every load and truck with us before you move or pay anything.</li>
+<li>Be careful with anyone asking for money up front before a truck or load is confirmed.</li>
+<li>Check the truck registration and the driver’s ID before loading.</li>
+<li>Agree the rate, route and payment terms in writing, even a WhatsApp message.</li>
+<li>If something feels wrong, choose Report a scam in the box above.</li></ul></div></div>
+</div>
+<footer>© 2026 DISPATCH. Beyond Borders.</footer>
+<script>
+var WA='260958167213',MAIL='dispatchzm26@gmail.com',f=document.getElementById('f'),m=document.getElementById('m'),r=document.getElementById('r');
+m.addEventListener('input',function(){document.getElementById('c').textContent=m.value.length});
+function text(){var g=function(i){return document.getElementById(i).value.trim()};
+return '*Dispatch '+g('t')+'*\n'+(g('n')?'Name: '+g('n')+'\n':'')+(g('p')?'Phone: '+g('p')+'\n':'')+'\n'+g('m')}
+function ok(){if(m.value.trim().length<5){r.textContent='Please type your message first.';r.classList.add('show');m.focus();return false}return true}
+f.addEventListener('submit',function(e){e.preventDefault();if(!ok())return;
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text()),'_blank');
+r.textContent='WhatsApp is opening with your message. Tap Send there to deliver it to us.';r.classList.add('show')});
+document.getElementById('mail').addEventListener('click',function(){if(!ok())return;
+window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+MAIL+'&su='+encodeURIComponent('Dispatch '+document.getElementById('t').value)+'&body='+encodeURIComponent(text()),'_blank');
+r.textContent='Gmail is opening with your message. Tap Send there to deliver it to us.';r.classList.add('show')});
+</script>
+<style>
+#dcb-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9999;width:58px;height:58px;border-radius:50%;background:#f0b64b;color:#172638;border:0;box-shadow:0 12px 30px #000a;cursor:pointer;display:grid;place-items:center;transition:.2s}#dcb-btn:hover{transform:scale(1.07)}#dcb-btn svg{width:26px;height:26px}
+#dcb{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:9999;width:min(360px,calc(100vw - 32px));height:min(540px,calc(100vh - 130px));background:#0e1b2e;border:1px solid rgba(255,255,255,.16);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px #000c;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#f2f5f9}#dcb.open{display:flex}
+#dcb .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(90deg,#142438,#1d3558);border-bottom:1px solid rgba(255,255,255,.1)}#dcb .hd b{font-size:14px;display:block}#dcb .hd span{font-size:11px;color:#9fb0c3}#dcb .x{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+#dcb-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+#dcb .m{max-width:86%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;word-wrap:break-word}#dcb .bot{background:rgba(255,255,255,.08);align-self:flex-start;border-bottom-left-radius:4px}#dcb .me{background:#f0b64b;color:#172638;align-self:flex-end;border-bottom-right-radius:4px;font-weight:600}
+#dcb-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}#dcb .chip{font:inherit;font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;border:1.5px solid rgba(240,182,75,.6);background:transparent;color:#f0b64b;cursor:pointer;text-decoration:none}#dcb .chip:hover{background:#f0b64b;color:#172638}#dcb .chip.wa{background:#25d366;border-color:#25d366;color:#08331b}
+#dcb form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.1)}#dcb input{flex:1;min-width:0;padding:11px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:14px;outline:none}#dcb input:focus{border-color:#f0b64b}#dcb form button{border:0;border-radius:999px;background:#f0b64b;color:#172638;font-weight:900;padding:0 16px;cursor:pointer;font-size:13px}
+</style>
+<button id="dcb-btn" aria-label="Open chat assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></button>
+<div id="dcb" role="dialog" aria-label="Dispatch assistant"><div class="hd"><div><b>Dispatch Assistant</b><span>Ask a question or leave a message</span></div><button class="x" id="dcb-x" aria-label="Close">&times;</button></div><div id="dcb-body"></div><div id="dcb-chips"></div><form id="dcb-form"><input id="dcb-in" type="text" maxlength="300" placeholder="Type your message..." autocomplete="off"><button type="submit">Send</button></form></div>
+<script>(function(){
+var LK={"sourcing": "truck-sourcing.html", "local": "loads-local.html", "outside": "loads-outside.html", "sale": "truck-sale.html", "support": "support.html"},WA='260958167213',MAIL='dispatchzm26@gmail.com';
+var box=document.getElementById('dcb'),btn=document.getElementById('dcb-btn'),body=document.getElementById('dcb-body'),inp=document.getElementById('dcb-in'),chips=document.getElementById('dcb-chips');
+var mode='chat',rep={},opened=false;
+function add(t,who,html){var d=document.createElement('div');d.className='m '+who;if(html)d.innerHTML=t;else d.textContent=t;body.appendChild(d);body.scrollTop=body.scrollHeight}
+function bot(t,cb){setTimeout(function(){add(t,'bot',true);if(cb)cb()},350)}
+function chip(c){var a;if(c.href){a=document.createElement('a');a.href=c.href;a.target='_blank';a.rel='noopener'}else{a=document.createElement('button');a.type='button';a.onclick=function(){chips.innerHTML='';add(c.t,'me');c.f()}}a.className='chip'+(c.cls?' '+c.cls:'');a.textContent=c.t;chips.appendChild(a)}
+function setChips(l){chips.innerHTML='';l.forEach(chip)}
+function menu(){mode='chat';setChips([{t:'Post a load or truck',f:function(){ans('post')}},{t:'Find a truck',f:function(){ans('find')}},{t:'Check availability',f:function(){ans('avail')}},{t:'Toll and fuel',f:function(){ans('toll')}},{t:'Payments',f:function(){ans('pay')}},{t:'Report a problem',f:function(){startReport('')}},{t:'Talk to a person',f:function(){ans('person')}}])}
+var T={
+post:{k:['post','list','advertise','add a load','add my','my load','my truck','upload','offer'],a:'To post a load or a truck, send us the details on WhatsApp or Gmail. For a load: what is being moved, where from and to, how many trucks, and the rate. For a truck: a photo, the type, the route and the rate you want.',c:[{t:'Message on WhatsApp',href:'https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Dispatch, I would like to post a load / truck.'),cls:'wa'}]},
+find:{k:['find','need a truck','looking for','hire','book','sourcing','which truck','super link','refrigerat','30 ton','construction','tipper','trailer'],a:'Open Truck Sourcing and choose the type you need: 30 tonne, Super Link, Refrigerator, No Trailer, Below 30 tonnes or Work / Construction. You will see where each truck is going and the rate.',c:[{t:'Open Truck Sourcing',href:LK.sourcing}]},
+avail:{k:['available','availability','status','pending','busy','sold','still','taken'],a:'Each listing shows a status. Available means it is open. Pending means someone is already talking to us about it. Busy or Sold means it is gone. To check one, tap WhatsApp or Gmail on the listing.',c:[{t:'Local loads',href:LK.local},{t:'Outside loads',href:LK.outside}]},
+toll:{k:['toll','fuel','diesel','distance','km','route','map','cost','estimate'],a:'Open a load and tap the file icon in its Details column. You will see the route map, the toll gates with their tariffs, and a fuel estimate using the current diesel price. These are planning estimates, so confirm before you travel.',c:[{t:'Local loads',href:LK.local},{t:'Outside loads',href:LK.outside}]},
+pay:{k:['pay','payment','commission','70/30','80/20','90/10','rate','price','money','deposit'],a:'Each load shows its own payment terms, such as the split and the commission per truck. If anything is unclear, message us before you accept the load and we will explain it.',c:[]},
+sale:{k:['buy','sale','for sale','purchase','second hand'],a:'Open Trucks for Sale, pick a truck and tap WhatsApp or Gmail to ask if it is still available. The status shows Available, Pending or Sold.',c:[{t:'Trucks for Sale',href:LK.sale}]},
+scam:{k:['scam','fake','fraud','cheat','stolen','suspicious'],a:'Stay safe: confirm every load and truck with us before you move or pay anything, be careful with anyone asking for money up front, check the truck registration and driver ID, and agree the terms in writing. If something feels wrong, you can report it now.',c:[{t:'Report a scam',f:function(){startReport('Scam report: ')}}]},
+contact:{k:['contact','whatsapp','phone','number','email','gmail','instagram','tiktok','call','reach'],a:'You can reach us on WhatsApp at 0958 167 213, by email at dispatchzm26@gmail.com, on Instagram (disptach_zm) and on TikTok (@dispatch_africa).',c:[{t:'WhatsApp',href:'https://wa.me/'+WA,cls:'wa'},{t:'Support page',href:LK.support}]},
+hours:{k:['hour','open','when','time','reply','respond','how long'],a:'We do not list set support hours. Send us a message and the team will reply when they can.',c:[{t:'Leave a message',f:function(){startReport('')}}]},
+person:{k:['person','human','agent','someone','talk to','speak','staff'],a:'You can message the team directly, or leave your message here and I will get it ready to send on WhatsApp.',c:[{t:'Open WhatsApp',href:'https://wa.me/'+WA,cls:'wa'},{t:'Leave a message',f:function(){startReport('')}}]},
+web:{k:['website','site','page','bug','error','broken','not working','problem','issue','complaint'],a:'Sorry about that. Tell me what happened and which page it was on, and I will get it ready to send to the team.',c:[{t:'Report a problem',f:function(){startReport('')}}]}
+};
+function ans(key){var t=T[key];bot(t.a,function(){setChips(t.c.concat([{t:'Report a problem',f:function(){startReport('')}},{t:'Main menu',f:function(){menu()}}]))})}
+function match(s){s=s.toLowerCase();var best=null,sc=0;for(var k in T){var n=0;T[k].k.forEach(function(w){if(s.indexOf(w)>-1)n++});if(n>sc){sc=n;best=k}}return best}
+function startReport(pre){rep={pre:pre||''};mode='name';chips.innerHTML='';bot('Sure. What is your name? (Type skip to leave it out.)',function(){setChips([{t:'Skip',f:function(){rep.name='';askPhone()}}])})}
+function askPhone(){mode='phone';bot('What is your phone number or WhatsApp? (Type skip to leave it out.)',function(){setChips([{t:'Skip',f:function(){rep.phone='';askMsg()}}])})}
+function askMsg(){mode='msg';chips.innerHTML='';bot(rep.pre?'Please type the details.':'What is your problem, question or suggestion?')}
+function msgText(){return '*Dispatch Chat*\n'+(rep.name?'Name: '+rep.name+'\n':'')+(rep.phone?'Phone: '+rep.phone+'\n':'')+'\n'+rep.pre+rep.msg}
+function summary(){mode='chat';var s='Here is your message:\n'+(rep.name?'Name: '+rep.name+'\n':'')+(rep.phone?'Phone: '+rep.phone+'\n':'')+'Message: '+rep.pre+rep.msg;
+add(s,'bot');bot('Tap below to send it. WhatsApp will open with your message ready. You still need to tap Send there.',function(){setChips([
+{t:'Send to WhatsApp',cls:'wa',href:'https://wa.me/'+WA+'?text='+encodeURIComponent(msgText())},
+{t:'Send by email',href:'https://mail.google.com/mail/?view=cm&fs=1&to='+MAIL+'&su='+encodeURIComponent('Dispatch chat message')+'&body='+encodeURIComponent(msgText())},
+{t:'Start over',f:function(){menu()}}])})}
+document.getElementById('dcb-form').addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;inp.value='';add(v,'me');chips.innerHTML='';var skip=/^skip$/i.test(v);
+if(mode==='name'){rep.name=skip?'':v.slice(0,60);askPhone();return}
+if(mode==='phone'){rep.phone=skip?'':v.slice(0,25);askMsg();return}
+if(mode==='msg'){rep.msg=v;summary();return}
+if(mode==='name2'){rep.name=skip?'':v.slice(0,60);askPhone2();return}
+if(mode==='phone2'){rep.phone=skip?'':v.slice(0,25);summary();return}
+var k=match(v);if(k){ans(k)}else{bot('I am not sure about that one. I can send your question to the team on WhatsApp.',function(){setChips([{t:'Send it to the team',f:function(){rep={pre:'',name:'',phone:'',msg:v};askName2()}},{t:'Main menu',f:function(){menu()}}])})}});
+function askName2(){mode='name2';bot('What is your name? (Type skip to leave it out.)',function(){setChips([{t:'Skip',f:function(){rep.name='';askPhone2()}}])})}
+function askPhone2(){mode='phone2';bot('What is your phone number or WhatsApp? (Type skip to leave it out.)',function(){setChips([{t:'Skip',f:function(){rep.phone='';summary()}}])})}
+function open(){box.classList.add('open');if(!opened){opened=true;add('Hi! I am the Dispatch assistant. I can answer common questions or take a message for the team. What do you need?','bot');menu()}setTimeout(function(){inp.focus()},50)}
+btn.addEventListener('click',function(){box.classList.contains('open')?box.classList.remove('open'):open()});
+document.getElementById('dcb-x').addEventListener('click',function(){box.classList.remove('open')});
+})();</script></body></html>
