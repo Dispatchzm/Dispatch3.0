@@ -22,4 +22,91 @@ footer{text-align:center;color:#6f8097;font-size:12px;padding:26px 6%;margin-top
 <div class="hero-bg"></div>
 <div class="bar"><div class="brand">DISPATCH<i>.</i></div><a class="back" href="index.php">&larr; Home</a></div>
 <div class="main"><span class="pill">Beyond Borders</span><h1>Dispatch is one step away from <span>your desired truck or load.</span></h1><p class="sub">Find the right truck or the right load, wherever it needs to go.</p><form id="f" action="login.php" method="post"><h2>Log in</h2><label for="e">Email</label><input id="e" name="email" type="email" placeholder="you@email.com" required><label for="p">Password</label><input id="p" name="password" type="password" placeholder="Your password" required><button type="submit">Log in</button><div class="msg" id="m"></div></form><div class="alt">New to Dispatch? <a href="signup.html">Sign up</a></div></div>
-<footer>© 2026 DISPATCH. Beyond Borders.</footer><script>var M={required:'Please log in or sign up to see this page.',invalid:'Wrong email or password.',server:'Something went wrong. Please try again.'};var q=new URLSearchParams(location.search).get('error');if(q&&M[q]){var m=document.getElementById('m');m.textContent=M[q];m.classList.add('show')};var nx=new URLSearchParams(location.search).get('next');if(nx){var i=document.createElement('input');i.type='hidden';i.name='next';i.value=nx;document.getElementById('f').appendChild(i);document.querySelectorAll('.alt a').forEach(function(a){a.href=a.getAttribute('href').split('?')[0]+'?next='+encodeURIComponent(nx)})}</script></body></html>
+<footer>© 2026 DISPATCH. Beyond Borders.</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "dispatchzm-f6d78.firebaseapp.com",
+  projectId: "dispatchzm-f6d78",
+  storageBucket: "dispatchzm-f6d78.firebasestorage.app",
+  messagingSenderId: "556316881792",
+  appId: "1:556316881792:web:32d3e0d43cbdf7ab608765"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const form = document.getElementById("f");
+const message = document.getElementById("m");
+
+const params = new URLSearchParams(location.search);
+const next = params.get("next");
+
+const errors = {
+  required: "Please log in or sign up to see this page.",
+  invalid: "Wrong email or password.",
+  server: "Something went wrong. Please try again."
+};
+
+const error = params.get("error");
+
+if (error && errors[error]) {
+  message.textContent = errors[error];
+  message.classList.add("show");
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  message.textContent = "Signing in...";
+  message.classList.add("show");
+
+  try {
+    const email = document.getElementById("e").value.trim();
+    const password = document.getElementById("p").value;
+
+    const result = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const token = await result.user.getIdToken();
+
+    const response = await fetch("/api/session", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ token })
+    });
+
+    if (!response.ok) {
+      throw new Error("Session creation failed");
+    }
+
+    const destination =
+      next && next.startsWith("/") && !next.startsWith("//")
+        ? next
+        : "/index.html";
+
+    window.location.href = destination;
+
+  } catch (error) {
+    message.textContent =
+      error.code === "auth/invalid-credential"
+        ? "Wrong email or password."
+        : "Login failed. Please try again.";
+
+    message.classList.add("show");
+  }
+});
+</script>
+</body></html>
