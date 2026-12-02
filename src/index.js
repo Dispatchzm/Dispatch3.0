@@ -118,7 +118,64 @@ export default {
         return new Response("Login failed", { status: 401 });
       }
     }
+    if (path === "/api/register" && request.method === "POST") {
+      try {
+        const body = await request.json();
 
+        if (
+          !body.token ||
+          typeof body.token !== "string" ||
+          typeof body.full_name !== "string" ||
+          typeof body.phone !== "string" ||
+          typeof body.role !== "string"
+        ) {
+          return new Response("Missing registration details", { status: 400 });
+        }
+
+        const claims = await verifyFirebaseToken(body.token);
+
+        if (!claims || !claims.sub || !claims.email) {
+          return new Response("Invalid registration token", { status: 401 });
+        }
+
+        const fullName = body.full_name.trim();
+        const phone = body.phone.trim();
+        const role = body.role.trim();
+
+        if (!fullName || !phone || !["Customer with a load", "Transporter with a truck", "Both"].includes(role)) {
+          return new Response("Invalid registration details", { status: 400 });
+        }
+
+        await env.DB.prepare(
+          `INSERT INTO user_profiles
+            (firebase_uid, full_name, email, phone, role)
+           VALUES (?, ?, ?, ?, ?)
+           ON CONFLICT(firebase_uid) DO UPDATE SET
+             full_name = excluded.full_name,
+             email = excluded.email,
+             phone = excluded.phone,
+             role = excluded.role`
+        ).bind(
+          claims.sub,
+          fullName,
+          claims.email,
+          phone,
+          role
+        ).run();
+
+        const maxAge = Math.max(
+          0,
+          Math.min(claims.exp - Math.floor(Date.now() / 1000), 3600)
+        );
+
+        return responseWithCookie(
+          "Registration successful",
+          `${COOKIE_NAME}=${body.token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${maxAge}`
+        );
+      } catch {
+        return new Response("Registration failed", { status: 500 });
+      }
+    }
     if (path === "/api/logout") {
       return responseWithCookie(
         "Logged out",
