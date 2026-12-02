@@ -126,9 +126,9 @@ export default {
       );
     }
 
-    if (path === "/" || path === "/index.html") {
-      return Response.redirect(`${url.origin}/login.html`, 302);
-    }
+    if (path === "/") {
+  return Response.redirect(`${url.origin}/index.html`, 302);
+}
 
     if (path === "/login.html" || path === "/register.html") {
       return env.ASSETS.fetch(request);
