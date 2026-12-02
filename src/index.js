@@ -187,9 +187,11 @@ export default {
   return Response.redirect(`${url.origin}/index.html`, 302);
 }
 
-    if (path === "/login.html" || path === "/register.html") {
-      return env.ASSETS.fetch(request);
-    }
+    if (
+  path === "/login.html" ||
+  path === "/signup.html" ||
+  path === "/register.html"
+) {
 
     const token = getCookie(request, COOKIE_NAME);
     if (!token || !(await verifyFirebaseToken(token))) {
